@@ -1,0 +1,100 @@
+-- Services
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+-- Player
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+local root = character:WaitForChild("HumanoidRootPart")
+
+-- State
+local unwalkEnabled = false
+local desyncEnabled = false
+local connection
+
+-- Animation
+local animation = Instance.new("Animation")
+animation.AnimationId = "rbxassetid://507771019" -- replace if you want
+local animTrack = humanoid:LoadAnimation(animation)
+
+-- GUI
+local gui = Instance.new("ScreenGui", player.PlayerGui)
+gui.Name = "BrainrotGui"
+gui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.fromScale(0.25, 0.3)
+frame.Position = UDim2.fromScale(0.37, 0.35)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+
+local corner = Instance.new("UICorner", frame)
+corner.CornerRadius = UDim.new(0, 12)
+
+-- Title
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.fromScale(1, 0.25)
+title.BackgroundTransparency = 1
+title.Text = "Steal A Brainrot"
+title.TextColor3 = Color3.new(1,1,1)
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+
+-- Button creator
+local function makeButton(text, pos)
+	local btn = Instance.new("TextButton", frame)
+	btn.Size = UDim2.fromScale(0.8, 0.2)
+	btn.Position = pos
+	btn.Text = text
+	btn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+	btn.TextColor3 = Color3.new(1,1,1)
+	btn.Font = Enum.Font.Gotham
+	btn.TextScaled = true
+
+	local c = Instance.new("UICorner", btn)
+	c.CornerRadius = UDim.new(0, 8)
+
+	return btn
+end
+
+-- Buttons
+local unwalkBtn = makeButton("Unwalk: OFF", UDim2.fromScale(0.1, 0.3))
+local desyncBtn = makeButton("Desync: OFF", UDim2.fromScale(0.1, 0.55))
+
+-- Close button
+local close = Instance.new("TextButton", frame)
+close.Size = UDim2.fromScale(0.15, 0.15)
+close.Position = UDim2.fromScale(0.83, 0.05)
+close.Text = "X"
+close.BackgroundColor3 = Color3.fromRGB(150, 50, 50)
+close.TextColor3 = Color3.new(1,1,1)
+close.Font = Enum.Font.GothamBold
+close.TextScaled = true
+
+local cc = Instance.new("UICorner", close)
+cc.CornerRadius = UDim.new(1, 0)
+
+-- Unwalk toggle
+unwalkBtn.MouseButton1Click:Connect(function()
+	unwalkEnabled = not unwalkEnabled
+	unwalkBtn.Text = "Unwalk: " .. (unwalkEnabled and "ON" or "OFF")
+
+	if unwalkEnabled then
+		humanoid.WalkSpeed = 0
+		animTrack:Play()
+	else
+		humanoid.WalkSpeed = 16
+		animTrack:Stop()
+	end
+end)
+
+-- Desync toggle
+desyncBtn.MouseButton1Click:Connect(function()
+	desyncEnabled = not desyncEnabled
+	desyncBtn.Text = "Desync: " .. (desyncEnabled and "ON" or "OFF")
+
+	if desyncEnabled then
+		co
